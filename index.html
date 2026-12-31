@@ -5492,18 +5492,15 @@
         drawStudioWaveform();
       })();
     });
-    const firebaseConfig = {
+  </script>
+
 <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "AIzaSyAu2kTW2rPrLQNO7vIowJ6LNDGKlvkQaU4",
+    apiKey: "AIzaSyAu2kTW2rPrLQN07vIowJ6LNDGK1vkQaU4",
     authDomain: "command-center-877b3.firebaseapp.com",
     projectId: "command-center-877b3",
     storageBucket: "command-center-877b3.firebasestorage.app",
@@ -5512,11 +5509,17 @@
     measurementId: "G-0Z0ES6GS2J"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  // Expose to your "Continue with Google" button click handler
+  window.firebaseAuth = auth;
+  window.firebaseGoogleSignIn = () => signInWithPopup(auth, provider);
 </script>
-</script>
-  </script>
+</body>
+</html>
+
 </body>
 </html>

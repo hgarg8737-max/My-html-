@@ -5513,13 +5513,33 @@
   const analytics = getAnalytics(app);
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
-
   // Expose to your "Continue with Google" button click handler
   window.firebaseAuth = auth;
   window.firebaseGoogleSignIn = () => signInWithPopup(auth, provider);
-</script>
-</body>
-</html>
+    // Expose to your "Continue with Google" button click handler
+  window.firebaseAuth = auth;
+  window.firebaseGoogleSignIn = () => signInWithPopup(auth, provider);
 
+  // Automatically connect the "Continue with Google" button
+  document.querySelectorAll('button').forEach((btn) => {
+    if (btn.textContent.trim().includes('Continue with Google')) {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        try {
+          const result = await signInWithPopup(auth, provider);
+          const user = result.user;
+          console.log('Signed in:', user.displayName, user.email);
+          // Close the login modal if present
+          document.getElementById('googleLoginModal')?.classList.remove('open');
+        } catch (err) {
+          console.error('Firebase Google Sign-In Error:', err);
+          alert('Google Sign-In failed: ' + err.message);
+        }
+      }, true);
+    }
+  });
+
+</script>
 </body>
 </html>
